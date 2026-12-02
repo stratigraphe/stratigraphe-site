@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratigraphe · Karim Dridi — Formation IA, automatisation et mise en œuvre</title>
+<meta name="description" content="Stratigraphe accompagne les équipes dans l'adoption de l'IA générative : formation-action sur vos cas réels, conception d'agents et d'automatisations, mise en œuvre et autonomie.">
+<meta property="og:title" content="Stratigraphe · Karim Dridi">
+<meta property="og:description" content="Votre équipe repart avec une solution IA qu'elle a construite, qu'elle comprend et qu'elle peut faire évoluer.">
+<meta property="og:url" content="https://stratigraphe.dev/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141418'/%3E%3Crect x='6' y='8' width='20' height='4' fill='%23CCFF00'/%3E%3Crect x='6' y='14' width='14' height='4' fill='%23CCFF00'/%3E%3Crect x='6' y='20' width='20' height='4' fill='%23CCFF00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --paper:#FAFAF7; --ink:#141418; --night:#1A1A2E; --lime:#CCFF00; --lime-edge:#A9D400;
+  --olive:#3D5300; --moss:#8FB300; --rule:#DEDED6; --rule-soft:#EAEAE2;
+  --body:#4C4C55; --muted:#6E6E64; --tint:#F4FFCE;
+  --display:'Space Grotesk','Arial Black',sans-serif;
+  --sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+img,svg{display:block}
+::selection{background:var(--lime);color:var(--ink)}
+
+/* spine */
+body::before{content:"";position:fixed;left:0;top:0;bottom:0;width:10px;background:var(--lime);z-index:50}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 0 calc(var(--pad) + 10px)}
+
+/* labels */
+.lab{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.lab::before{content:"";width:8px;height:8px;background:var(--lime);border:1px solid var(--lime-edge);
+  transform:rotate(45deg);flex:none}
+.lab.on-dark{color:var(--lime)}
+.lab.on-dark::before{border-color:var(--lime)}
+
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,48px);line-height:1.03;
+  letter-spacing:-.02em;text-transform:uppercase;margin-top:18px}
+.bar{width:86px;height:5px;background:var(--lime);margin-top:18px}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{max-width:760px}
+.sec-intro{margin-top:22px;font-size:17px;color:var(--body);max-width:640px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(250,250,247,.88);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{display:grid;gap:3px;width:22px}
+.brand-mark i{display:block;height:4px;background:var(--ink)}
+.brand-mark i:nth-child(2){width:68%;background:var(--moss)}
+.brand-name{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.nav-links{display:flex;gap:28px;list-style:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;text-decoration:none;font-weight:700;padding:14px 20px;border:2px solid var(--ink);
+  background:var(--ink);color:var(--lime);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--lime-edge)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn.sm{padding:9px 14px;font-size:11px}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,120px) 0 0;position:relative;overflow:hidden}
+.rail{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:#8A8A80;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.rail .on{color:var(--ink);font-weight:700}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);
+  align-items:end;margin-top:clamp(40px,6vw,72px)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.035em}
+h1 .lime{background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%);padding:0 .04em}
+.herobar{width:124px;height:7px;background:var(--lime);margin:30px 0 28px}
+.accroche{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.3vw,28px);line-height:1.28;
+  color:var(--night);max-width:640px;text-wrap:balance}
+.role{margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+/* strata illustration */
+.strata{position:relative;border:1px solid var(--rule);background:#fff;padding:22px 22px 18px}
+.strata .lab{margin-bottom:16px}
+.layer{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:12px;padding:11px 0;
+  border-top:1px dashed var(--rule)}
+.layer:first-of-type{border-top:0}
+.layer .k{font-family:var(--mono);font-size:11px;color:#9A9A90;letter-spacing:.1em}
+.layer .v{height:22px;position:relative}
+.layer .v span{min-width:190px;position:absolute;inset:0 auto 0 0;background:var(--ink);transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+.layer .v em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);z-index:1;white-space:nowrap}
+.layer.l2 .v span{background:var(--night)}
+.layer.l3 .v span{background:var(--moss)}
+.layer.l3 .v em{color:var(--ink)}
+.layer.l4 .v span{background:var(--lime)}
+.layer.l4 .v em{color:var(--ink)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.strata .foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--body)}
+
+/* band 01-03 */
+.band{margin-top:clamp(56px,8vw,96px);background:var(--lime);position:relative}
+.band::before{content:"";position:absolute;inset:0 100% 0 auto;width:100vw;background:var(--lime)}
+.band::after{content:"";position:absolute;inset:0 auto 0 100%;width:100vw;background:var(--lime)}
+.band-grid{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:1}
+.band-grid>div{padding:40px 28px 42px;border-left:1px solid rgba(20,20,24,.28);display:flex;flex-direction:column}
+.band-grid>div:first-child{border-left:0;padding-left:0}
+.band-grid>div:last-child{padding-right:0}
+.band .n{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:#54680A}
+.band h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.14;text-transform:uppercase;margin:10px 0 12px}
+.band p{font-size:15px;line-height:1.5;color:#2A2E12;margin-bottom:16px}
+.band .concl{margin-top:auto;padding-top:14px;border-top:1px solid rgba(20,20,24,.2);font-size:15px;line-height:1.4;font-weight:700}
+
+/* approach */
+.approach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
+.quote{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--night);
+  border-left:5px solid var(--lime);padding-left:24px;margin-top:34px}
+.prose p{font-size:17px;color:var(--body);margin-bottom:18px}
+.prose p:first-child{font-size:19px;color:var(--ink);font-weight:500}
+
+/* steps */
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.step{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:24px 26px 0;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-3px);box-shadow:0 10px 0 -4px var(--lime)}
+.step .n{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--olive);text-transform:uppercase}
+.step h3{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.16;margin:8px 0 16px}
+.dash{list-style:none}
+.dash li{font-size:15px;line-height:1.45;color:var(--body);padding-left:18px;position:relative;margin-bottom:9px}
+.dash li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:2px;background:var(--moss)}
+.step .dash{margin-bottom:20px}
+.step .concl{margin:auto -26px 0;padding:16px 26px;background:var(--ink);color:var(--lime);font-weight:700;font-size:15px;line-height:1.4}
+
+.formats{margin-top:56px;border-top:1px solid var(--rule);padding-top:26px}
+.formats ul{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 32px}
+
+/* missions (dark) */
+.dark{background:var(--ink);color:#fff}
+.dark h2{color:#fff}
+.dark .sec-intro{color:#B9B9C2}
+.missions{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2E2E36;border:1px solid #2E2E36}
+.mi{background:var(--ink);padding:22px 20px 0;display:flex;flex-direction:column;transition:background .2s}
+.mi:hover{background:#1C1C24}
+.mi .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#76767F}
+.mi h3{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.2;margin:8px 0 10px;color:#fff}
+.mi p{font-size:14px;line-height:1.5;color:#B9B9C2}
+.mi p{margin-bottom:18px}
+.mi .concl{margin:auto -20px 0;padding:13px 20px;border-top:1px solid #2E2E36;color:var(--lime);font-weight:600;font-size:14px;line-height:1.42}
+.env{margin-top:36px;display:flex;gap:28px;align-items:flex-start;border-top:1px solid #2E2E36;padding-top:26px}
+.env .lab{flex:none;margin-top:4px}
+.env p{color:#E6E6EA;font-size:15.5px;max-width:760px}
+
+/* references */
+.refs{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.case{border:1px solid var(--rule);background:#fff;display:flex;flex-direction:column}
+.case .hd{background:var(--night);color:#fff;padding:20px 24px}
+.case .hd h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.18}
+.case .hd .meta{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--lime)}
+.case .bd{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.case .bd p{font-size:15.5px;color:var(--body)}
+.case .res{margin-top:auto;padding-top:18px}
+.case .res div{background:var(--tint);border-left:3px solid var(--lime);padding:14px 16px;font-weight:700;font-size:15px;line-height:1.48}
+
+.split{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.split ul{margin-top:20px}
+.facts{list-style:none;margin-top:20px;border-top:2px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.facts b{white-space:nowrap;font-family:var(--display);font-size:30px;line-height:1;letter-spacing:-.02em}
+.facts span{font-size:15px;color:var(--body)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;border:1px solid var(--rule);background:#fff;padding:7px 11px}
+
+/* contact */
+.contact{background:var(--lime);position:relative;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.contact .lab{color:#2C3A00}
+.contact .lab::before{background:var(--ink);border-color:var(--ink)}
+.contact h2{font-size:clamp(32px,4.6vw,56px)}
+.contact .lead{margin-top:24px;font-family:var(--display);font-weight:500;font-size:clamp(19px,2vw,24px);line-height:1.34;max-width:620px;color:#161A05}
+.card-c{background:var(--ink);color:#fff;padding:28px 28px 26px}
+.card-c .cn{font-family:var(--display);font-weight:700;font-size:24px}
+.card-c .cr{color:#B9B9C2;font-size:14.5px;margin-top:2px}
+.card-c ul{list-style:none;margin-top:22px;border-top:1px solid #2E2E36}
+.card-c li{border-bottom:1px solid #2E2E36}
+.card-c a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;text-decoration:none;
+  font-family:var(--mono);font-size:13px;color:#fff;transition:color .15s}
+.card-c a:hover{color:var(--lime)}
+.card-c a small{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#76767F}
+.card-c .cf{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#9A9AA3;line-height:1.7}
+
+footer a{text-decoration:none}footer a:hover{color:var(--lime)}
+footer{background:var(--ink);color:#76767F;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.layer .v span{animation:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid,.approach,.split,.contact-grid{grid-template-columns:1fr}
+  .missions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links{display:none}
+}
+@media (max-width:720px){
+  body::before{width:6px}
+  .wrap{padding-left:calc(var(--pad) + 6px)}
+  .band-grid{grid-template-columns:1fr}
+  .band-grid>div{padding:28px 0;border-left:0;border-top:1px solid rgba(20,20,24,.28)}
+  .band-grid>div:first-child{border-top:0}
+  .steps,.refs,.missions{grid-template-columns:1fr}
+  .formats ul{grid-template-columns:1fr}
+  .env{flex-direction:column;gap:14px}
+  .facts li{grid-template-columns:90px 1fr}
+  .rail > span:last-child{display:none}
+  .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Stratigraphe, accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">Stratigraphe</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#approche">Approche</a></li>
+      <li><a href="#deroule">Déroulé</a></li>
+      <li><a href="#missions">Missions</a></li>
+      <li><a href="#references">Références</a></li>
+    </ul>
+    <a class="btn sm" href="#contact">Me contacter</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="rail"><span>// <span class="on">stratigraphe</span> · karim dridi</span><span>formation-action · agents IA · automatisation</span></div>
+    <div class="hero-grid">
+      <div class="rv">
+        <h1>Une IA que votre équipe <span class="lime">comprend</span>.</h1>
+        <div class="herobar"></div>
+        <p class="accroche">Votre équipe repart avec une solution IA qu’elle a construite, qu’elle comprend et qu’elle peut faire évoluer.</p>
+        <p class="role">Formation IA, automatisation et mise en œuvre</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Parler d’un projet →</a>
+          <a class="btn ghost" href="#deroule">Voir le déroulé</a>
+        </div>
+      </div>
+      <aside class="strata rv" aria-label="Les couches d'un accompagnement">
+        <div class="lab">Les couches d’un projet</div>
+        <div class="layer l1"><span class="k">04</span><div class="v"><span style="width:100%"></span><em>Autonomie</em></div></div>
+        <div class="layer l2"><span class="k">03</span><div class="v"><span style="width:84%;animation-delay:.15s"></span><em>Mise en œuvre</em></div></div>
+        <div class="layer l3"><span class="k">02</span><div class="v"><span style="width:66%;animation-delay:.3s"></span><em>Former en construisant</em></div></div>
+        <div class="layer l4"><span class="k">01</span><div class="v"><span style="width:48%;animation-delay:.45s"></span><em>Votre cas réel</em></div></div>
+        <p class="foot">Tout part d’un besoin réel de votre entreprise. Chaque couche s’appuie sur la précédente.</p>
+      </aside>
+    </div>
+
+    <div class="band">
+      <div class="band-grid">
+        <div class="rv">
+          <div class="n">01</div>
+          <h3>Formation-action</h3>
+          <p>Apprendre les concepts et les outils en travaillant sur un cas d’usage de votre entreprise.</p>
+          <div class="concl">L’équipe monte en compétence sur votre matière, dans votre contexte.</div>
+        </div>
+        <div class="rv">
+          <div class="n">02</div>
+          <h3>Mise en œuvre</h3>
+          <p>Transformer le travail réalisé pendant la formation en workflow, automatisation, assistant ou prototype utilisable.</p>
+          <div class="concl">Ce qui a été construit pendant la formation sert ensuite tous les jours.</div>
+        </div>
+        <div class="rv">
+          <div class="n">03</div>
+          <h3>Autonomie</h3>
+          <p>Comprendre le système, l’utiliser, en contrôler les résultats et le faire évoluer.</p>
+          <div class="concl">L’équipe fait vivre la solution elle-même.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="approche">
+  <div class="wrap approach">
+    <div class="rv">
+      <span class="lab">Approche</span>
+      <h2>Automatiser, c’est aussi un choix humain</h2>
+      <div class="bar"></div>
+      <p class="quote">On se demande souvent ce que l’IA pourrait faire à notre place. On peut aussi se demander ce que nous aimerions continuer à faire nous-mêmes.</p>
+    </div>
+    <div class="prose rv">
+      <p>Avant de chercher ce que l’IA pourrait automatiser, j’explore avec vos équipes ce qui compte dans leur travail, ce qui les anime et ce qu’elles aimeraient rendre possible.</p>
+      <p>Vient ensuite l’expérimentation. En formation-action, nous explorons les possibilités de l’IA sur des situations professionnelles réelles : nous construisons, testons et apprenons ensemble ce que ces technologies apportent, et où sont leurs limites.</p>
+      <p>J’accompagne les équipes métiers comme les équipes techniques : découverte et adoption de l’IA générative, conception d’agents et d’automatisations, évolution des pratiques. Quand cela a du sens, j’interviens aussi sur la technique : développement spécifique, intégration à vos outils, API, fiabilité et vérification des solutions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="deroule" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="lab">Déroulé</span>
+      <h2>Une intervention en quatre étapes</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="steps">
+      <article class="step rv">
+        <span class="n">Étape 1</span>
+        <h3>Choisir ensemble le premier cas d’usage</h3>
+        <ul class="dash">
+          <li>Observer le processus tel qu’il se déroule aujourd’hui.</li>
+          <li>Repérer les tâches répétitives et les vérifications où le gain est immédiat.</li>
+          <li>Choisir un premier cas d’usage utile, à la bonne échelle.</li>
+          <li>Définir le résultat attendu, les données disponibles et les validations humaines.</li>
+        </ul>
+        <div class="concl">Vous savez ce qui sera construit, à partir de quelles données, et où l’humain garde la main.</div>
+      </article>
+      <article class="step rv">
+        <span class="n">Étape 2</span>
+        <h3>Former en construisant</h3>
+        <ul class="dash">
+          <li>Expliquer les concepts au moment où ils deviennent utiles.</li>
+          <li>Construire le workflow avec les participants.</li>
+          <li>Travailler sur vos outils, vos documents et vos pratiques réelles.</li>
+          <li>Comprendre les données qui circulent, les décisions prises par le système et sa portée.</li>
+        </ul>
+        <div class="concl">L’équipe sait lire le système qu’elle vient de construire et jusqu’où lui faire confiance.</div>
+      </article>
+      <article class="step rv">
+        <span class="n">Étape 3</span>
+        <h3>Mettre en œuvre dans votre entreprise</h3>
+        <ul class="dash">
+          <li>Connecter la solution aux outils existants.</li>
+          <li>Configurer les accès et les règles de fonctionnement.</li>
+          <li>Éprouver la solution sur les cas courants comme sur les cas délicats.</li>
+          <li>Installer les contrôles humains, la journalisation et les alertes qui donnent confiance.</li>
+          <li>Documenter l’installation et son fonctionnement.</li>
+        </ul>
+        <div class="concl">La solution tourne dans votre environnement, avec une trace claire de ce qu’elle fait.</div>
+      </article>
+      <article class="step rv">
+        <span class="n">Étape 4</span>
+        <h3>Rendre l’équipe autonome</h3>
+        <ul class="dash">
+          <li>Utiliser la solution dans le travail quotidien.</li>
+          <li>Vérifier les résultats et traiter les cas particuliers.</li>
+          <li>Ajuster les règles et les paramètres courants.</li>
+          <li>Savoir quand enrichir ou affiner le système, et le faire évoluer progressivement.</li>
+        </ul>
+        <div class="concl">L’équipe ajuste et étend la solution par elle-même.</div>
+      </article>
+    </div>
+    <div class="formats rv">
+      <span class="lab">Formats</span>
+      <ul class="dash">
+        <li>Journées de formation pratique</li>
+        <li>Formation-action sur un cas client</li>
+        <li>Atelier de cadrage et de prototypage</li>
+        <li>Mise en œuvre et intégration</li>
+        <li>Accompagnement à la prise en main</li>
+        <li>Documentation et transfert de compétences</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="missions">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="lab on-dark">Cas d’usage</span>
+      <h2>Exemples de missions</h2>
+      <div class="bar"></div>
+      <p class="sec-intro">Voici le type de processus sur lequel une formation-action peut porter. Le point de départ reste le vôtre.</p>
+    </div>
+    <div class="missions">
+      <article class="mi rv"><span class="n">01</span><h3>Automatiser le traitement des emails</h3><p>Classer les messages, extraire les informations utiles, préparer une réponse, demander une validation humaine, déclencher l’action.</p><div class="concl">Les demandes arrivent triées et préparées ; l’équipe valide et avance.</div></article>
+      <article class="mi rv"><span class="n">02</span><h3>Qualifier une demande et préparer le suivi CRM</h3><p>Structurer les informations reçues, compléter la fiche, proposer la prochaine action, mettre à jour le CRM après validation.</p><div class="concl">Chaque demande entre dans le CRM complète, avec la prochaine action déjà posée.</div></article>
+      <article class="mi rv"><span class="n">03</span><h3>Extraire les informations de documents</h3><p>Extraire les données attendues, marquer les points à confirmer, faire valider le résultat, transmettre vers les outils internes.</p><div class="concl">Les données rejoignent vos outils ; les points à confirmer remontent à l’humain.</div></article>
+      <article class="mi rv"><span class="n">04</span><h3>Construire un assistant documentaire</h3><p>Interroger une documentation interne, répondre avec ses sources, indiquer ce qui est documenté, transmettre les demandes ouvertes.</p><div class="concl">Chacun obtient la réponse et sa source, immédiatement.</div></article>
+      <article class="mi rv"><span class="n">05</span><h3>Trier et orienter les demandes de support</h3><p>Résumer la demande, la catégoriser, rechercher les informations pertinentes, préparer une réponse, orienter les cas particuliers.</p><div class="concl">Chaque demande arrive chez la bonne personne, déjà résumée et documentée.</div></article>
+      <article class="mi rv"><span class="n">06</span><h3>Automatiser une veille et son compte rendu</h3><p>Collecter plusieurs sources, filtrer, retenir l’information nouvelle, produire une synthèse, la faire valider, la diffuser.</p><div class="concl">La synthèse est prête à relire et à diffuser, au rythme que vous fixez.</div></article>
+      <article class="mi rv"><span class="n">07</span><h3>Organiser un onboarding</h3><p>Créer les tâches, préparer les documents et les messages, notifier les intervenants, suivre l’avancement, garder une trace.</p><div class="concl">Chaque arrivée suit le même parcours, et chacun voit où elle en est.</div></article>
+      <article class="mi rv"><span class="n">08</span><h3>Produire un reporting récurrent</h3><p>Rassembler les informations de plusieurs outils, les contrôler, générer un rapport structuré, organiser sa validation.</p><div class="concl">Le rapport se prépare tout seul ; il reste à le lire et à le valider.</div></article>
+    </div>
+    <div class="env rv">
+      <span class="lab on-dark">Environnements</span>
+      <p>Plateformes d’automatisation, modèles d’IA, messagerie, tableurs, bases documentaires, CRM, outils collaboratifs, API ou développement spécifique selon le contexte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="references">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="lab">Références</span>
+      <h2>Missions déjà réalisées</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="refs">
+      <article class="case rv">
+        <div class="hd"><h3>Traduire une application dans toutes ses langues</h3><div class="meta">Équipe de développement internationale · distanciel · anglais</div></div>
+        <div class="bd"><p>L’équipe a construit l’enchaînement qui repère les textes affichés dans l’application, les traduit, les réinjecte et vérifie la cohérence de chaque écran.</p><div class="res"><div>Les versions traduites suivent le rythme des mises à jour, sous relecture humaine.</div></div></div>
+      </article>
+      <article class="case rv">
+        <div class="hd"><h3>Reconstituer les spécifications d’un logiciel existant</h3><div class="meta">Équipe logicielle du secteur aéronautique · sur site</div></div>
+        <div class="bd"><p>Les participants ont construit l’outil qui parcourt le code d’un système de pilotage de drones et en ressort les fonctionnalités et les spécifications.</p><div class="res"><div>L’équipe dispose d’un outil qu’elle a construit, qu’elle comprend et qu’elle fait évoluer.</div></div></div>
+      </article>
+    </div>
+
+    <div class="split">
+      <div class="rv">
+        <span class="lab">Pour les équipes de développement</span>
+        <ul class="dash">
+          <li>IA générative dans le workflow développeur</li>
+          <li>Travail avec un assistant IA sur une codebase existante</li>
+          <li>Contexte maîtrisé, modifications ciblées et reviewables</li>
+          <li>Tests, documentation et review</li>
+          <li>Garde-fous et intégration dans les pratiques d’équipe</li>
+          <li>Agents contrôlés et prototypes Python</li>
+        </ul>
+        <div class="tools" aria-label="Outils">
+          <span>Claude</span><span>ChatGPT</span><span>MCP</span><span>Make</span><span>n8n</span><span>Python</span><span>API</span>
+        </div>
+      </div>
+      <div class="rv">
+        <span class="lab">Repères</span>
+        <ul class="facts">
+          <li><b>25 ans</b><span>d’ingénierie logicielle, notamment chez Ubisoft et Eliis</span></li>
+          <li><b>9 ans</b><span>de direction pédagogique à Epitech</span></li>
+          <li><b>FR · EN</b><span>Interventions en français ou en anglais</span></li>
+          <li><b>Partout</b><span>Présentiel ou distanciel, depuis Montpellier</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="lab">Point de départ</span>
+      <h2>Partons d’une situation que vous vivez déjà</h2>
+      <p class="lead">On délimite un premier périmètre, et on construit avec l’équipe une solution qu’elle utilisera et fera évoluer.</p>
+    </div>
+    <div class="card-c rv">
+      <div class="cn">Karim Dridi</div>
+      <div class="cr">Consultant-formateur IA générative · Stratigraphe</div>
+      <ul>
+        <li><a href="mailto:karim@stratigraphe.dev">karim@stratigraphe.dev <small>E-mail</small></a></li>
+        <li><a href="https://www.linkedin.com/in/karimdridi/" target="_blank" rel="noopener">linkedin.com/in/karimdridi <small>LinkedIn</small></a></li>
+      </ul>
+      <p class="cf">Castelnau-le-Lez · Montpellier<br>France et remote · Français / anglais</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Karim Dridi EI · Stratigraphe</span>
+    <a href="mentions-legales.html">Mentions légales &amp; confidentialité</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%4)*60+'ms';io.observe(e);});
+})();
+</script>
+</body>
+</html>
