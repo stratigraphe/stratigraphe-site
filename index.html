@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,18 @@
 <meta property="og:url" content="https://stratigraphe.dev/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#141418">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141418'/%3E%3Crect x='6' y='8' width='20' height='4' fill='%23CCFF00'/%3E%3Crect x='6' y='14' width='14' height='4' fill='%23CCFF00'/%3E%3Crect x='6' y='20' width='20' height='4' fill='%23CCFF00'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://stratigraphe.dev/">
+<meta property="og:site_name" content="Stratigraphe">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://stratigraphe.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stratigraphe · Karim Dridi — Votre équipe repart avec une solution IA qu’elle a construite.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://stratigraphe.dev/#org", "name": "Stratigraphe", "url": "https://stratigraphe.dev/", "image": "https://stratigraphe.dev/og-image.png", "description": "Formation-action, automatisation et intégration de l'IA générative pour les entreprises, les organismes de formation et les dirigeants.", "email": "karim@stratigraphe.dev", "telephone": "+33952433375", "address": {"@type": "PostalAddress", "streetAddress": "52 rue des Tritons", "postalCode": "34170", "addressLocality": "Castelnau-le-Lez", "addressCountry": "FR"}, "areaServed": {"@type": "Country", "name": "France"}, "founder": {"@id": "https://stratigraphe.dev/#karim"}, "knowsLanguage": ["fr", "en"]}, {"@type": "Person", "@id": "https://stratigraphe.dev/#karim", "name": "Karim Dridi", "jobTitle": "Consultant et formateur IA", "image": "https://stratigraphe.dev/karim-dridi.jpg", "worksFor": {"@id": "https://stratigraphe.dev/#org"}, "sameAs": ["https://www.linkedin.com/in/karimdridi/"]}]}</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23141418'/%3E%3Crect%20x='6'%20y='8'%20width='20'%20height='4'%20fill='%23CCFF00'/%3E%3Crect%20x='6'%20y='14'%20width='14'%20height='4'%20fill='%23CCFF00'/%3E%3Crect%20x='6'%20y='20'%20width='20'%20height='4'%20fill='%23CCFF00'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 body{margin:0}
@@ -31,23 +42,42 @@ html{scroll-behavior:smooth} [id]{scroll-margin-top:16px}
 .door{display:flex!important;flex-direction:column;border:1px solid transparent}.door>span{margin-top:auto}
 @media (max-width:860px){.svc{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.svc .lbl{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* --- Animations : fondu sobre --- */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+/* --- Sections pleine largeur --- */
+.js .full{margin-left:calc(-1*var(--gl,0px))!important;margin-right:calc(-1*var(--gr,0px))!important;padding-left:var(--gl,0px)!important;padding-right:var(--gr,0px)!important}
+@media (max-width:600px){.wrap h2{font-size:30px!important}.wrap{padding:0 22px!important}.page{border-left-width:6px!important}}
+/* --- Mots en filigrane --- */
+.wmh{position:relative;overflow:hidden}.wmh>*:not(.wm){position:relative;z-index:1}
+.wm::before{content:attr(data-w)}
+.wm{position:absolute;left:0;top:50%;margin-top:-.5em;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(120px,19vw,260px);line-height:1;letter-spacing:-.04em;white-space:nowrap;color:rgba(20,20,24,.035);pointer-events:none;user-select:none;z-index:0}
+#moi .wm{color:rgba(255,255,255,.04)}#of .wm{color:rgba(20,20,24,.05)}
+/* --- Onglets d'intercalaires (ordinateur) --- */
+#tabs{display:none}
+@media (min-width:1000px) and (hover:hover){
+#tabs{display:block;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:90;pointer-events:none}
+.page{padding-right:150px}
+#tabs a{pointer-events:auto;display:flex;align-items:center;width:168px;height:38px;margin-bottom:5px;padding:0 0 0 14px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:#141418;background:#FFFFFF;border:1px solid #DEDED6;border-right:0;border-radius:8px 0 0 8px;box-shadow:-5px 3px 12px -9px rgba(20,20,24,.3);transform:translateX(26px);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+#tabs a:hover,#tabs a:focus-visible,#tabs a.cur{transform:translateX(0);background:#CCFF00;border-color:#B6E600;outline:none;box-shadow:-8px 4px 16px -8px rgba(20,20,24,.4)}
+#tabs a.t-rdv{background:#141418;color:#CCFF00;border-color:#141418;margin-bottom:14px;font-weight:700}
+#tabs a.t-rdv:hover,#tabs a.t-rdv:focus-visible{background:#141418;border-color:#141418}
+}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}#tabs a{transition:none}}
 </style>
 </head>
 <body>
-<div style="background:#FAFAF7; color:#141418; font-family:Inter, 'Helvetica Neue', Arial, sans-serif; border-left:10px solid #CCFF00; min-height:100%">
-<div style="max-width:1120px; margin:0 auto; padding:0 40px">
+<nav id="tabs" aria-label="Sections déjà parcourues"></nav>
+<div class="page" style="background:#FAFAF7; color:#141418; font-family:Inter, 'Helvetica Neue', Arial, sans-serif; border-left:10px solid #CCFF00; min-height:100%">
+<main class="wrap" style="max-width:1120px; margin:0 auto; padding:0 40px">
 
-<nav style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid #DEDED6">
-<div style="font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:18px; letter-spacing:0.06em">STRATIGRAPHE <span style="font-weight:500; color:#6E6E64; letter-spacing:0">· Karim Dridi</span></div>
-<div style="display:flex; flex-wrap:wrap; gap:22px; font-size:14px; font-weight:500">
-<a href="#entreprises" style="text-decoration:none">Entreprises</a><a href="#of" style="text-decoration:none">Organismes de formation</a><a href="#dirigeants" style="text-decoration:none">Dirigeants</a><a href="#refs" style="text-decoration:none">Références</a><a href="#moi" style="text-decoration:none">À propos</a>
-</div>
-<a href="https://cal.com/stratigraphe/diagnostic" target="_blank" rel="noopener" style="background:#141418; color:#CCFF00; font-weight:600; font-size:14px; padding:12px 16px; text-decoration:none">Discutons</a>
-</nav>
 
-<header style="padding:76px 0 56px">
+
+<header style="padding:28px 0 64px">
+<div style="font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:18px; letter-spacing:0.06em; padding-bottom:22px; border-bottom:1px solid #DEDED6; margin-bottom:64px">STRATIGRAPHE <span style="font-weight:500; color:#6E6E64; letter-spacing:0">· Karim Dridi</span></div>
 <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.2em; color:#3D5300">CONSULTANT ET FORMATEUR IA · MONTPELLIER ET À DISTANCE</div>
-<h1 style="font-family:'Space Grotesk', sans-serif; font-size:56px; line-height:1.02; letter-spacing:-0.03em; margin:18px 0 0; max-width:960px">Votre équipe repart avec une solution IA qu'elle a construite, qu'elle comprend et qu'elle peut faire évoluer.</h1>
+<h1 style="font-family:'Space Grotesk', sans-serif; font-size:clamp(34px, 8.4vw, 56px); line-height:1.02; letter-spacing:-0.03em; margin:18px 0 0; max-width:960px">Votre équipe repart avec une solution IA qu'elle a construite, qu'elle comprend et qu'elle peut faire évoluer.</h1>
 <div style="width:124px; height:7px; background:#CCFF00; margin:28px 0"></div>
 <p style="font-size:20px; line-height:1.5; color:#4C4C55; max-width:680px; margin:0">On part d'un vrai processus de votre activité. Votre équipe apprend en le construisant, puis on le met en œuvre ensemble.</p>
 <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:32px">
@@ -59,16 +89,17 @@ html{scroll-behavior:smooth} [id]{scroll-margin-top:16px}
 <div style="border-left:3px solid #CCFF00; padding-left:14px"><div style="font-family:'Space Grotesk', sans-serif; font-size:30px; font-weight:700">9 ans</div><div style="font-size:14px; color:#4C4C55">de direction pédagogique à Epitech</div></div>
 <div style="border-left:3px solid #CCFF00; padding-left:14px"><div style="font-family:'Space Grotesk', sans-serif; font-size:30px; font-weight:700">Sans engagement</div><div style="font-size:14px; color:#4C4C55">premier échange offert</div></div>
 </div>
-</header>
 
-<section style="padding:56px 0; border-top:2px solid #141418">
-<h2 style="font-family:'Space Grotesk', sans-serif; font-size:40px; letter-spacing:-0.02em; margin:0 0 28px">Vous êtes plutôt…</h2>
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:40px; letter-spacing:-0.02em; margin:64px 0 24px; padding-top:48px; border-top:1px solid #DEDED6">Vous êtes plutôt…</h2>
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:16px">
 <a href="#entreprises" class="door" style="display:block; background:#141418; color:#FFFFFF; padding:28px; text-decoration:none"><div style="font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:700">Une entreprise</div><p style="font-size:15px; line-height:1.5; color:#D6D6DC; margin:10px 0 16px">Vous voulez que vos équipes utilisent l'IA sur leur travail réel.</p><span style="color:#CCFF00; font-weight:600">Voir le parcours →</span></a>
 <a href="#of" class="door" style="display:block; background:#CCFF00; color:#141418; padding:28px; text-decoration:none"><div style="font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:700">Un organisme de formation</div><p style="font-size:15px; line-height:1.5; margin:10px 0 16px">Vous cherchez des modules IA solides et un formateur pour les animer.</p><span style="font-weight:600">Voir l'offre →</span></a>
 <a href="#dirigeants" class="door" style="display:block; background:#FFFFFF; border:1px solid #DEDED6; padding:28px; text-decoration:none"><div style="font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:700">Un dirigeant</div><p style="font-size:15px; line-height:1.5; color:#4C4C55; margin:10px 0 16px">Vous voulez prendre l'IA en main pour votre propre travail.</p><span style="font-weight:600">Voir le coaching →</span></a>
 </div>
-</section>
+
+</header>
+
+
 
 <section id="entreprises" style="padding:56px 0; border-top:2px solid #141418">
 
@@ -162,13 +193,65 @@ html{scroll-behavior:smooth} [id]{scroll-margin-top:16px}
 </section>
 
 
-<footer style="padding:64px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px">
+<section id="contact" style="padding:72px 0; border-top:2px solid #141418"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px">
 <div><h2 style="font-family:'Space Grotesk', sans-serif; font-size:40px; margin:0 0 12px">Envie d'en discuter ?</h2><div style="font-size:15px; line-height:1.8; color:#4C4C55">karim@stratigraphe.dev<br>Castelnau-le-Lez · France et à distance<br><a href="https://www.linkedin.com/in/karimdridi/">LinkedIn</a></div></div>
 <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start"><a href="https://cal.com/stratigraphe/diagnostic" target="_blank" rel="noopener" style="background:#141418; color:#CCFF00; font-weight:600; padding:16px 22px; text-decoration:none">Réserver 30 min</a><a href="mailto:karim@stratigraphe.dev" style="border:1px solid #141418; font-weight:600; padding:16px 22px; text-decoration:none">Écrire un message</a></div>
-</footer>
-<div style="border-top:1px solid #DEDED6; padding:20px 0 32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:13px; color:#6E6E64"><span>© 2026 Karim Dridi EI · Stratigraphe</span><a href="mentions-legales.html" style="color:#6E6E64">Mentions légales &amp; confidentialité</a></div>
+</div></section>
+<section id="mentions" style="padding:64px 0 56px; border-top:2px solid #141418">
+<div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.2em; color:#3D5300">INFORMATIONS LÉGALES</div>
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:32px; letter-spacing:-0.02em; margin:12px 0 24px">Mentions légales et confidentialité</h2>
+<dl style="font-size:14px; line-height:1.5; margin:0 0 32px"><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Éditeur</dt><dd style="margin:0">Karim Dridi, entrepreneur individuel (EI)</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Nom d'usage commercial</dt><dd style="margin:0">Stratigraphe</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Adresse</dt><dd style="margin:0">52 rue des Tritons, 34170 Castelnau-le-Lez, France</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Téléphone</dt><dd style="margin:0">09 52 43 33 75</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">E-mail</dt><dd style="margin:0">karim@stratigraphe.dev</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">SIREN / SIRET</dt><dd style="margin:0">751 651 027 / 751 651 027 00029</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Immatriculation</dt><dd style="margin:0">Registre national des entreprises (RNE)</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Code APE</dt><dd style="margin:0">85.59A – Formation continue d'adultes</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">TVA</dt><dd style="margin:0">TVA non applicable, article 293 B du CGI</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Directeur de la publication</dt><dd style="margin:0">Karim Dridi</dd></div><div style="display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:4px 24px; padding:10px 0; border-top:1px solid #EAEAE2"><dt style="color:#6E6E64">Hébergeur</dt><dd style="margin:0">GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis · support.github.com</dd></div></dl>
+<h3 style="font-family:'Space Grotesk', sans-serif; font-size:18px; margin:0 0 8px">Propriété intellectuelle</h3>
+<p style="font-size:14px; line-height:1.6; color:#4C4C55; margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto">L'ensemble des textes et éléments graphiques de ce site est la propriété de Karim Dridi, sauf mention contraire. Toute reproduction, totale ou partielle, sans autorisation préalable est interdite. Les polices Space Grotesk, Inter et JetBrains Mono sont utilisées sous licence SIL Open Font License 1.1 et hébergées avec le site.</p>
+<h3 style="font-family:'Space Grotesk', sans-serif; font-size:18px; margin:24px 0 8px">Données personnelles</h3>
+<p style="font-size:14px; line-height:1.6; color:#4C4C55; margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto">Ce site ne comporte aucun formulaire, ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience, de publicité ou de réseau social. Les polices sont hébergées avec le site : aucune ressource n'est chargée depuis un service tiers.</p>
+<p style="font-size:14px; line-height:1.6; color:#4C4C55; margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto">Comme tout hébergeur, GitHub reçoit et traite des données techniques de connexion (notamment l'adresse IP et le navigateur utilisé) pour assurer le fonctionnement et la sécurité du service, conformément à sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Karim Dridi n'exploite pas ces journaux.</p>
+<p style="font-size:14px; line-height:1.6; color:#4C4C55; margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto">Si vous écrivez à karim@stratigraphe.dev, les informations de votre message servent uniquement à vous répondre et au suivi de notre échange professionnel. Elles ne sont ni cédées ni utilisées à d'autres fins.</p>
+<p style="font-size:14px; line-height:1.6; color:#4C4C55; margin:0 0 12px; text-align:justify; hyphens:auto; -webkit-hyphens:auto">Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation sur les données vous concernant. Pour l'exercer, écrivez à karim@stratigraphe.dev. Vous pouvez également adresser une réclamation à la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+<p style="font-size:13px; color:#6E6E64; margin:32px 0 0">© 2026 Karim Dridi EI · Stratigraphe · Dernière mise à jour : 3 décembre 2026</p>
+</section>
 
+</main>
 </div>
-</div>
+<script>
+{
+const page=document.querySelector('.page'), wrap=document.querySelector('.wrap');
+const layers=[...wrap.children].filter(e=>e.matches('header,section'));
+const M={'':['Accueil','A','Stratigraphe'],entreprises:['Entreprises','E','Entreprises'],of:['Organismes','O','Formation'],dirigeants:['Dirigeants','D','Dirigeants'],moi:['Qui suis-je','Q','Approche'],refs:['Missions','M','Missions'],contact:['Contact','C','Contact'],mentions:['Mentions légales','§','Légal']};
+// fondu
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:0});
+page.querySelectorAll('header > *, section > *, footer > *').forEach(el=>{
+  if(/display:\s*grid/.test(el.getAttribute('style')||'')||el.classList.contains('svc')){[...el.children].forEach(c=>{c.classList.add('rv');io.observe(c);});}else{el.classList.add('rv');io.observe(el);}});
+// filigrane + repères + onglets
+const tabs=document.getElementById('tabs'), marks=[], tabEls=[], wms=[];
+const rs=document.createElement('a'); rs.href='https://cal.com/stratigraphe/diagnostic'; rs.target='_blank'; rs.rel='noopener'; rs.className='t-rdv'; rs.textContent='Réserver 30 min →'; tabs.appendChild(rs);
+const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i){scrollTo({top:marks[i].getBoundingClientRect().top+scrollY,behavior:red()?'auto':'smooth'});}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a||a.closest('#tabs'))return; const id=a.getAttribute('href').slice(1); const i=layers.findIndex(l=>l.id===id); if(i<0)return; e.preventDefault(); go(i);});
+layers.forEach((l,i)=>{
+  const w=document.createElement('div'); w.className='wm'; w.setAttribute('aria-hidden','true'); w.dataset.w=(M[l.id||'']||['','',''])[2]; l.classList.add('wmh'); l.prepend(w); wms.push([l,w,i%2?1:-1]);
+  const m=document.createElement('div'); l.before(m); marks.push(m);
+  l.classList.add('full');
+  const n=M[l.id||'']||['Section','·','']; const a=document.createElement('a'); a.href='#'+(l.id||'accueil'); a.className='t-'+(l.id||'accueil'); a.textContent=n[0];
+    a.addEventListener('click',e=>{e.preventDefault(); go(i);});
+    tabs.appendChild(a); tabEls.push(a);
+});
+function layout(){
+  const pr=page.getBoundingClientRect(), wr=wrap.getBoundingClientRect();
+  const pad=parseFloat(getComputedStyle(wrap).paddingLeft)||0, bl=parseFloat(getComputedStyle(page).borderLeftWidth)||0;
+  const r=document.documentElement.style; r.setProperty('--gl',Math.max(0,(wr.left+pad)-(pr.left+bl))+'px'); r.setProperty('--gr',Math.max(0,pr.right-(wr.right-pad))+'px');
+}
+let raf=false;
+function frame(){raf=false; const vh=innerHeight;
+  let cur=0; layers.forEach((l,i)=>{if(marks[i].getBoundingClientRect().top<=vh*0.35)cur=i;}); if(scrollY>=document.documentElement.scrollHeight-vh-4)cur=layers.length-1; tabEls.forEach((a,i)=>{a.classList.toggle('cur',i===cur); if(i===cur)a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) wms.forEach(([l,d,dir])=>{const r=l.getBoundingClientRect();const p=(vh-r.top)/(vh+r.height);d.style.translate=(dir*(p-.5)*-260).toFixed(1)+'px 0';});
+}
+function req(){if(!raf){raf=true;requestAnimationFrame(frame);}}
+addEventListener('scroll',()=>{req(); if(scrollY>=document.documentElement.scrollHeight-innerHeight-4)document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in'));},{passive:true});
+addEventListener('resize',()=>{layout();req();});
+addEventListener('load',()=>{layout();req();});
+layout(); req();
+}
+</script>
 </body>
 </html>
